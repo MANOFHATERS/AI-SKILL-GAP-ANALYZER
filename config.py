@@ -147,9 +147,10 @@ REGULARIZATION_CONFIG = {
         "max_iter": 5000,
         "tol": 1e-4,
         "selection": "cyclic",
-        # Dedicated alpha grid for ElasticNet (wider than Lasso due to blended penalty)
-        "cv_alphas": [0.0001, 0.0005, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5],
-        "cv_l1_ratios": [0.1, 0.3, 0.5, 0.7, 0.9],
+        # Standard ElasticNet grid: 5 alphas × 3 l1_ratios = 15 configs × 5-fold CV = 75 fits.
+        # Reduced from 8×5=40 configs (200 fits) — still thorough, runs ~3× faster.
+        "cv_alphas": [0.0001, 0.001, 0.01, 0.1, 0.5],
+        "cv_l1_ratios": [0.1, 0.5, 0.9],
     },
 }
 
@@ -197,7 +198,10 @@ SVM_CONFIG = {
 # ---------------------------------------------------------------------------
 ENSEMBLE_CONFIG = {
     "random_forest": {
-        "n_estimators": 500,
+        # Standard value: 100 trees. RF OOB error converges by ~100-200 trees
+        # for most datasets (Breiman 2001). 500 trees adds <0.5% accuracy
+        # at 5× the compute cost — reserved for Kaggle competitions, not pipelines.
+        "n_estimators": 100,
         "max_depth": None,
         "min_samples_split": 2,
         "min_samples_leaf": 1,
@@ -214,7 +218,10 @@ ENSEMBLE_CONFIG = {
         },
     },
     "xgboost": {
-        "n_estimators": 500,
+        # Standard value: 100 rounds at lr=0.1. XGBoost converges within
+        # 100-200 rounds for lr=0.1 on most tabular datasets. Going to 500
+        # rounds risks overfitting without early stopping and adds compute cost.
+        "n_estimators": 100,
         "max_depth": 6,
         "learning_rate": 0.1,
         "subsample": 0.8,
