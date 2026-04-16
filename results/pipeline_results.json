@@ -1,0 +1,225 @@
+{
+  "data": {
+    "n_samples": 17484,
+    "n_features": 78,
+    "class_distribution": {
+      "0": 11616,
+      "1": 5868
+    },
+    "avg_readiness": 0.3527,
+    "sources": {
+      "stackoverflow": 15000,
+      "resume": 2484
+    },
+    "categories": {
+      "Software Developer": 13233,
+      "Data Analyst": 1863,
+      "Web Developer": 1432,
+      "Machine Learning Engineer": 567,
+      "Data Scientist": 389
+    }
+  },
+  "feature_engineering": {
+    "n_features": 390,
+    "X_shape": [
+      17484,
+      390
+    ],
+    "feature_names_sample": [
+      "project_count",
+      "experience_years",
+      "a/b testing",
+      "agile",
+      "algorithms",
+      "angular",
+      "aws",
+      "azure",
+      "bootstrap",
+      "c++",
+      "ci/cd",
+      "classification",
+      "clustering",
+      "computer vision",
+      "css"
+    ]
+  },
+  "split": {
+    "train_size": 13987,
+    "test_size": 3497
+  },
+  "regularization": {
+    "best_model": "lasso",
+    "best_r2": 0.12035083770751953,
+    "lasso_r2": 0.12035083770751953,
+    "ridge_r2": 0.11691588163375854,
+    "elastic_net_r2": 0.12021219730377197,
+    "lasso_zeroed": 239,
+    "top_5_skills": [
+      "excel",
+      "reporting",
+      "experience_level",
+      "tfidf_122",
+      "tfidf_134"
+    ],
+    "loss_comparison": {
+      "mse": 0.09669,
+      "ridge_loss": 0.048358,
+      "lasso_loss": 0.048995,
+      "elastic_loss": 0.048673,
+      "log_loss": null
+    },
+    "parameters_vs_hyperparameters": {
+      "lasso": {
+        "hyperparameters": {
+          "alpha": 0.001,
+          "max_iter": 5000,
+          "selection": "cyclic"
+        },
+        "parameters_learned": {
+          "n_coefficients": 390,
+          "n_nonzero": 151,
+          "n_zeroed_out": 239,
+          "largest_coef": 0.07356300950050354,
+          "intercept": 0.3512670695781708,
+          "top_5_features": [
+            [
+              "excel",
+              0.07356300950050354
+            ],
+            [
+              "reporting",
+              0.03518972173333168
+            ],
+            [
+              "experience_level",
+              0.029045695438981056
+            ],
+            [
+              "tfidf_122",
+              0.028849102556705475
+            ],
+            [
+              "tfidf_134",
+              0.02303425408899784
+            ]
+          ]
+        }
+      },
+      "ridge": {
+        "hyperparameters": {
+          "alpha": 10.0,
+          "solver": "auto"
+        },
+        "parameters_learned": {
+          "n_coefficients": 390,
+          "n_nonzero": 380,
+          "n_zeroed_out": 0,
+          "largest_coef": 0.06936309486627579,
+          "intercept": 0.35128656029701233
+        }
+      },
+      "key_insight": "Lasso zeroed out 239 of 390 features. Ridge kept all. This IS the L1 vs L2 difference in action."
+    }
+  },
+  "pca": {
+    "original_features": 390,
+    "n_components": 50,
+    "reduction_ratio": 0.8717948717948718,
+    "total_variance_explained": 0.5582082867622375,
+    "manual_pca": {
+      "covariance_matrix_shape": [
+        390,
+        390
+      ],
+      "top_eigenvalues": [
+        52.08399963378906,
+        11.562600135803223,
+        10.371899604797363
+      ],
+      "total_variance_captured": 0.1926
+    }
+  },
+  "svm": {
+    "best_params": {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "gamma": "scale",
+      "kernel": "rbf"
+    },
+    "cv_f1": 0.7982813042046486,
+    "train_accuracy": 0.8677499192940923,
+    "train_f1": 0.8677071967322415,
+    "train_auc_roc": 0.9321389561484759,
+    "test_accuracy": 0.7454961395481842,
+    "test_f1": 0.7477666670913156,
+    "test_precision": 0.7511263877480061,
+    "test_recall": 0.7454961395481842,
+    "test_auc_roc": 0.7997786742602858,
+    "confusion_matrix": [
+      [
+        1831,
+        492
+      ],
+      [
+        398,
+        776
+      ]
+    ]
+  },
+  "ensemble": {
+    "test_accuracy": 0.7566485559050615,
+    "test_f1": 0.5894838398456343,
+    "test_precision": 0.6796440489432704,
+    "test_recall": 0.520442930153322,
+    "test_auc_roc": 0.8216630084606861,
+    "test_rmse": 0.3197319358679569,
+    "test_r2": 0.08453131552067095,
+    "rf_cv_mean": 0.6176372077155841,
+    "xgb_cv_mean": 0.6573144652760018,
+    "dt_regularization": [
+      {
+        "config": "No regularization",
+        "n_leaves": "1498",
+        "train_acc": 1.0,
+        "val_acc": 0.7059,
+        "overfit_gap": 0.2941
+      },
+      {
+        "config": "max_depth=5",
+        "n_leaves": "27",
+        "train_acc": 0.7715,
+        "val_acc": 0.7752,
+        "overfit_gap": -0.0037
+      },
+      {
+        "config": "max_depth=5, min_leaf=5",
+        "n_leaves": "29",
+        "train_acc": 0.7708,
+        "val_acc": 0.7759,
+        "overfit_gap": -0.0051
+      },
+      {
+        "config": "ccp_alpha=0.01",
+        "n_leaves": "4",
+        "train_acc": 0.7401,
+        "val_acc": 0.7577,
+        "overfit_gap": -0.0176
+      },
+      {
+        "config": "All regularizers combined",
+        "n_leaves": "8",
+        "train_acc": 0.7622,
+        "val_acc": 0.7734,
+        "overfit_gap": -0.0112
+      }
+    ]
+  },
+  "recommendations": {
+    "student1_readiness": 0.165,
+    "student2_readiness": 0.6783,
+    "student3_readiness": 0.5173,
+    "student1_verdict": "NOT READY",
+    "student2_verdict": "NOT READY",
+    "student3_verdict": "NOT READY"
+  }
+}
